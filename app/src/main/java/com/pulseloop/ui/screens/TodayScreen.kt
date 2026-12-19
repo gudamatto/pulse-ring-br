@@ -137,9 +137,9 @@ fun TodayScreen(
     val supported: (DashboardCard) -> Boolean = { card ->
         when (card) {
             DashboardCard.ACTIVITY, DashboardCard.SLEEP,
-            DashboardCard.HEART_RATE, DashboardCard.SPO2 -> true
+            DashboardCard.HEART_RATE, DashboardCard.SPO2,
+            DashboardCard.BLOOD_PRESSURE, DashboardCard.TEMPERATURE -> true
             DashboardCard.HRV -> vitals.supportsHrv
-            DashboardCard.TEMPERATURE -> true
             DashboardCard.STRESS -> vitals.supportsStress
             DashboardCard.FATIGUE -> vitals.supportsFatigue
             DashboardCard.GLUCOSE -> vitals.supportsGlucose
@@ -163,7 +163,7 @@ fun TodayScreen(
         when (card) {
             DashboardCard.ACTIVITY -> ActivityTileFor(state, units, m) { navController?.navigate("activity") }
             DashboardCard.SLEEP -> SleepTileFor(sleep, m) { navController?.navigate("sleep") }
-            DashboardCard.HEART_RATE -> ChartTile(cards.getValue(MetricKind.HEART_RATE), vitals.hrSamples, m) { navController?.navigate("vitals/hr") }
+            DashboardCard.HEART_RATE -> HeartRateLatestTile(cards.getValue(MetricKind.HEART_RATE), m) { navController?.navigate("vitals/hr") }
             DashboardCard.SPO2 -> ChartTile(cards.getValue(MetricKind.SPO2), vitals.spo2Samples, m) { navController?.navigate("vitals/spo2") }
             DashboardCard.HRV -> ChartTile(cards.getValue(MetricKind.HRV), vitals.hrvSamples, m) { navController?.navigate("vitals/hrv") }
             DashboardCard.TEMPERATURE -> LocalWeatherTile(
@@ -332,6 +332,40 @@ private fun LocalWeatherTile(
             fontSize = 11.sp, color = PulseColors.textMuted, maxLines = 2,
         )
         weather?.condition?.let { Text(it, fontSize = 11.sp, color = PulseColors.textMuted, maxLines = 1) }
+    }
+}
+
+/** Compact heart-rate tile showing only the newest available BPM reading. */
+@Composable
+private fun HeartRateLatestTile(card: VitalCardState, modifier: Modifier, onTap: () -> Unit) {
+    TodayTile(
+        label = "Batimento cardíaco",
+        color = ZonePalette.accent(MetricKind.HEART_RATE),
+        modifier = modifier,
+        onTap = onTap,
+    ) {
+        Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+            val latest = card.latestValue
+            if (latest == null) {
+                Text(card.statusText, fontSize = 12.sp, color = PulseColors.textMuted)
+            } else {
+                Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                    Text(
+                        latest.toInt().toString(),
+                        fontSize = 38.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = PulseColors.textPrimary,
+                        maxLines = 1,
+                    )
+                    Text(
+                        "bpm",
+                        fontSize = 12.sp,
+                        color = PulseColors.textMuted,
+                        modifier = Modifier.padding(bottom = 6.dp),
+                    )
+                }
+            }
+        }
     }
 }
 
