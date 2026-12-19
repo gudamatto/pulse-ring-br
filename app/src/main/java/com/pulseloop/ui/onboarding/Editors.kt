@@ -217,7 +217,7 @@ fun ProfileEditor(
             initialValue = draft.heightDisplayValue,
             fallback = if (draft.units == UnitSystem.METRIC) 175 else 69,
             label = { value ->
-                if (draft.units == UnitSystem.METRIC) L10n.get(R.string.value_cm, value) else "${value / 12}' ${value % 12}\\""
+                if (draft.units == UnitSystem.METRIC) L10n.get(R.string.value_cm, value) else "${value / 12} ft ${value % 12} in"
             },
             onSave = { onDraftChange(draft.settingHeight(it)) },
             onDismiss = { activePicker = null },
