@@ -1,9 +1,5 @@
 # Pulse Ring BR 🇧🇷
 
-<p align="center">
-  <img src="assets/pulse-ring-br-banner.svg" alt="Pulse Ring BR — monitoramento de saúde e bem-estar" width="100%" />
-</p>
-
 **Aplicativo Android comunitário para smart rings**, derivado do projeto aberto [PulseLoop Android](https://github.com/foureight84/PulseLoopAndroid). Esta distribuição identifica a tradução/documentação brasileira e as adaptações específicas desta derivação.
 
 > **Estado do projeto:** derivação em desenvolvimento. O nome, o identificador Android e os metadados foram personalizados. A tradução integral da interface e a compatibilidade com o ZRSE ZR001 ainda precisam ser verificadas e concluídas.
