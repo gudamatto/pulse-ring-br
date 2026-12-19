@@ -24,7 +24,7 @@ import androidx.compose.material.icons.filled.DeleteOutline
 import androidx.compose.material.icons.filled.ExpandLess
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.Map
+import androidx.compose.material.icons.filled.DirectionsRun
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -165,7 +165,7 @@ fun ActivityScreen(
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.Center,
                 ) {
-                    Icon(Icons.Filled.Map, null, tint = Color.White, modifier = Modifier.size(19.dp))
+                    Icon(Icons.Filled.DirectionsRun, null, tint = Color.White, modifier = Modifier.size(19.dp))
                     Spacer(Modifier.width(9.dp))
                     Text(
                         stringResource(R.string.activity_record),
