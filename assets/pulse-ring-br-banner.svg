@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<defs><linearGradient id="bg" x2="1" y2="1"><stop stop-color="#030b09"/><stop offset=".55" stop-color="#071d17"/><stop offset="1" stop-color="#020605"/></linearGradient><linearGradient id="g"><stop stop-color="#8cf7a4"/><stop offset="1" stop-color="#00c66b"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+<rect width="1200" height="630" fill="url(#bg)"/>
+<g opacity=".16" stroke="#00d878" fill="none"><path d="M0 330h250l35-35 30 70 45-115 40 80h190" stroke-width="3"/><path d="M650 500h550" stroke-width="1"/></g>
+<circle cx="930" cy="315" r="215" fill="none" stroke="#0b4833" stroke-width="2"/><circle cx="930" cy="315" r="185" fill="none" stroke="#0a2c20" stroke-width="1"/>
+<g transform="translate(925 300) rotate(-20)" filter="url(#glow)"><ellipse rx="100" ry="145" fill="none" stroke="#9baaa3" stroke-width="42"/><ellipse rx="100" ry="145" fill="none" stroke="#263d33" stroke-width="4"/><path d="M-25 -120h50" stroke="#65ef94" stroke-width="8" stroke-linecap="round"/></g>
+<g transform="translate(90 110)" fill="none" stroke="url(#g)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"><path d="M0 38h72l24-25 27 57 38-105 33 73 20-22h60"/></g>
+<text x="90" y="265" fill="#f4fff8" font-family="Arial,sans-serif" font-size="76" font-weight="700">Pulse Ring <tspan fill="#42ed7b">BR</tspan></text>
+<text x="95" y="325" fill="#c4d8cc" font-family="Arial,sans-serif" font-size="28">MONITORAMENTO DE SAÚDE E BEM-ESTAR</text>
+<g font-family="Arial,sans-serif" font-size="22" fill="#e7f5eb"><text x="95" y="405">♥  Frequência cardíaca</text><text x="95" y="450">◷  Qualidade do sono</text><text x="95" y="495">⌁  Atividade e recuperação</text></g>
+<rect x="90" y="535" width="270" height="48" rx="24" fill="#073b27" stroke="#28dc72"/><text x="225" y="567" text-anchor="middle" fill="#a6ffc0" font-family="Arial,sans-serif" font-size="20" font-weight="700">ANDROID • OPEN SOURCE</text>
+<text x="1120" y="585" text-anchor="end" fill="#8aa99a" font-family="Arial,sans-serif" font-size="17">PROJETO COMUNITÁRIO BRASILEIRO</text>
+</svg>
