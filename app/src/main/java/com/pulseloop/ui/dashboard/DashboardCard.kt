@@ -46,14 +46,14 @@ enum class DashboardCard(val key: String) {
         }
 
     companion object {
-        /** Default Today order: latest BPM, blood pressure, activity, sleep, then remaining health metrics. */
+        /** Default Today order: latest BPM, blood pressure, activity, sleep, and oxygen/HRV. */
         val todayDefault = listOf(
-            HEART_RATE, BLOOD_PRESSURE, ACTIVITY, SLEEP, SPO2, HRV, FATIGUE,
+            HEART_RATE, BLOOD_PRESSURE, ACTIVITY, SLEEP, SPO2, HRV,
         )
 
-        /** Default Vitals order (matches iOS `defaultOrder` / the hardcoded card order it replaces). */
+        /** Default Vitals order without Stress, Fatigue, or Glucose cards. */
         val vitalsDefault = listOf(
-            HEART_RATE, SPO2, BLOOD_PRESSURE, HRV, STRESS, FATIGUE, GLUCOSE, TEMPERATURE,
+            HEART_RATE, SPO2, BLOOD_PRESSURE, HRV, TEMPERATURE,
         )
 
         fun defaultOrder(scope: MetricScope): List<DashboardCard> =
