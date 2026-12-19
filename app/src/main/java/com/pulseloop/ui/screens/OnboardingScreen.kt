@@ -410,7 +410,7 @@ private fun ProfileStep(
             subtitle = stringResource(R.string.onboarding_profile_subtitle),
         )
         draft?.let { current ->
-            ProfileEditor(draft = current, onDraftChange = { draft = it })
+            ProfileEditor(draft = current, onDraftChange = { draft = it }, compact = true)
         }
     }
 }
