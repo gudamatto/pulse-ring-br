@@ -120,6 +120,7 @@ fun TodayScreen(
             DashboardCard.FATIGUE -> vitals.supportsFatigue
             DashboardCard.GLUCOSE -> vitals.supportsGlucose
             DashboardCard.BLOOD_PRESSURE -> vitals.supportsBP
+            DashboardCard.TEMPERATURE -> false
         }
     }
     val allSupported = DashboardCard.todayDefault.filter(supported)
@@ -145,6 +146,7 @@ fun TodayScreen(
             DashboardCard.STRESS -> GaugeTile(cards.getValue(MetricKind.STRESS), m) { navController?.navigate("vitals/stress") }
             DashboardCard.FATIGUE -> GaugeTile(cards.getValue(MetricKind.FATIGUE), m) { navController?.navigate("vitals/fatigue") }
             DashboardCard.GLUCOSE -> GaugeTile(cards.getValue(MetricKind.GLUCOSE), m) { navController?.navigate("vitals/glucose") }
+            DashboardCard.TEMPERATURE -> Unit
             DashboardCard.BLOOD_PRESSURE -> BloodPressureTile(cards.getValue(MetricKind.BLOOD_PRESSURE), vitals, m) { navController?.navigate("vitals/bp") }
         }
     }
