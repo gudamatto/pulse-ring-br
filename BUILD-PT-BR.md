@@ -33,7 +33,13 @@ O repositório possui workflows para testes, compilação debug e geração do R
 - [Verificar integração contínua](https://github.com/gudamatto/pulse-ring-br/actions/workflows/ci.yml)
 - [Ver builds e artefatos](https://github.com/gudamatto/pulse-ring-br/actions)
 
-Na execução concluída, abra **Artifacts** e baixe o artefato correspondente. O link de download do README aponta para o Release Candidate validado em 19/12/2026. Artefatos do Actions têm prazo de retenção e não substituem uma publicação permanente em GitHub Releases.
+Na execução concluída, abra **Artifacts** e baixe o artefato correspondente. O README aponta para o Release Candidate mais recente validado em 19/12/2026:
+
+- [Baixar APK (ZIP)](https://github.com/gudamatto/pulse-ring-br/actions/runs/50545384660/artifacts/17332124291)
+- [Execução do Release Candidate](https://github.com/gudamatto/pulse-ring-br/actions/runs/50545384660)
+- [Execução da CI](https://github.com/gudamatto/pulse-ring-br/actions/runs/50545384675)
+
+O artefato atual tem aproximadamente 33,5 MB e expira em 18/01/2027. Artefatos do Actions têm prazo de retenção e não substituem uma publicação permanente em GitHub Releases.
 
 ## Assinatura de produção
 
@@ -44,4 +50,4 @@ A variante `release` exige um keystore e credenciais de assinatura fornecidos po
 - APK debug e Release Candidate usam assinatura de depuração.
 - Uma versão de produção precisa ser assinada com a chave privada definitiva.
 - Para atualizar uma instalação de produção, mantenha a mesma chave de assinatura.
-- A compatibilidade com cada smart ring deve ser validada em hardware e firmware reais.
+- A tela Hoje não coleta nem exibe temperatura local; não solicita localização para esse recurso.\n- A compatibilidade com cada smart ring deve ser validada em hardware e firmware reais.
