@@ -45,16 +45,19 @@ O projeto reúne recursos Android para conexão e acompanhamento de dados de sma
 
 ## 📱 Capturas de tela
 
+> **Mockups ilustrativos:** as imagens abaixo foram criadas para apresentar a proposta visual do PULSELOOP-BR. Não são capturas de telas reais do aplicativo nem comprovam a disponibilidade das métricas ou a compatibilidade com dispositivos.
+
 <p align="center">
-  <img src="screenshots/today-dashboard.png" alt="Painel principal do Pulse Ring" width="31%" />
-  <img src="screenshots/vitals-dashboard.png" alt="Painel de sinais vitais" width="31%" />
-  <img src="screenshots/sleep-score.png" alt="Resumo de sono" width="31%" />
+  <img src="screenshots/mockup-hoje.svg" alt="Mockup ilustrativo da tela Hoje do Pulse Ring BR" width="31%" />
+  <img src="screenshots/mockup-saude.svg" alt="Mockup ilustrativo de sinais vitais" width="31%" />
+  <img src="screenshots/mockup-sono.svg" alt="Mockup ilustrativo de análise do sono" width="31%" />
 </p>
 
 <p align="center">
-  <img src="screenshots/pairing-scan.png" alt="Tela de busca e pareamento do anel" width="31%" />
-  <img src="screenshots/vitals-detail.png" alt="Detalhes de métricas vitais" width="31%" />
+  <img src="screenshots/mockup-atividades.svg" alt="Mockup ilustrativo de atividades físicas" width="31%" />
+  <img src="screenshots/mockup-dispositivo.svg" alt="Mockup ilustrativo de conexão com smart ring" width="31%" />
 </p>
+
 
 ## ✨ Recursos do projeto
 
