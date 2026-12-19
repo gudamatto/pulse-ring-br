@@ -15,6 +15,8 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.DirectionsWalk
 import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.ExpandLess
+import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Bedtime
 import androidx.compose.material.icons.filled.DirectionsRun
 import androidx.compose.material.icons.filled.LocalFireDepartment
@@ -61,102 +63,63 @@ fun ProfileEditor(
     onDraftChange: (ProfileDraft) -> Unit,
     modifier: Modifier = Modifier,
     showUnits: Boolean = true,
+    compact: Boolean = false,
 ) {
     var activePicker by remember { mutableStateOf<ProfilePickerKind?>(null) }
+    var showMore by remember { mutableStateOf(!compact) }
 
-    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(16.dp)) {
-        if (showUnits) {
+    Column(modifier.fillMaxWidth(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        if (!compact && showUnits) {
             SectionHeaderCaps(stringResource(R.string.physiology_units))
             FormCard {
                 Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                    Text(
-                        stringResource(R.string.editor_measurement_units),
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = PulseColors.textPrimary,
-                    )
+                    Text(stringResource(R.string.editor_measurement_units), fontSize = 14.sp,
+                        fontWeight = FontWeight.Medium, color = PulseColors.textPrimary)
                     SegmentedRow(
                         options = listOf(stringResource(R.string.units_metric), stringResource(R.string.units_imperial)),
                         selectedIndex = if (draft.units == UnitSystem.METRIC) 0 else 1,
-                        onSelect = { index ->
-                            onDraftChange(draft.copy(units = if (index == 0) UnitSystem.METRIC else UnitSystem.IMPERIAL))
-                        },
+                        onSelect = { index -> onDraftChange(draft.copy(units = if (index == 0) UnitSystem.METRIC else UnitSystem.IMPERIAL)) },
                     )
                 }
             }
         }
 
-        SectionHeaderCaps(stringResource(R.string.editor_identity))
+        if (compact) {
+            Text(
+                stringResource(R.string.editor_identity),
+                fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+                color = PulseColors.textMuted,
+            )
+        } else {
+            SectionHeaderCaps(stringResource(R.string.editor_identity))
+        }
         FormCard {
             Column {
-                Row(
-                    Modifier.fillMaxWidth().heightIn(min = 44.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Text(
-                        stringResource(R.string.editor_name),
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = PulseColors.textPrimary,
-                    )
-                    Box(Modifier.weight(1f), contentAlignment = Alignment.CenterEnd) {
-                        if (draft.name.isEmpty()) {
-                            Text(stringResource(R.string.editor_optional), fontSize = 14.sp, color = PulseColors.textMuted)
-                        }
-                        BasicTextField(
-                            value = draft.name,
-                            onValueChange = { onDraftChange(draft.copy(name = it)) },
-                            singleLine = true,
-                            textStyle = TextStyle(
-                                fontSize = 14.sp,
-                                color = PulseColors.textPrimary,
-                                textAlign = TextAlign.End,
-                            ),
-                            cursorBrush = SolidColor(PulseColors.accent),
-                            modifier = Modifier.fillMaxWidth(),
+                Text(stringResource(R.string.editor_name), fontSize = 12.sp,
+                    color = PulseColors.textMuted)
+                BasicTextField(
+                    value = draft.name,
+                    onValueChange = { onDraftChange(draft.copy(name = it)) },
+                    singleLine = true,
+                    textStyle = TextStyle(fontSize = 16.sp, color = PulseColors.textPrimary),
+                    cursorBrush = SolidColor(PulseColors.accent),
+                    modifier = Modifier.fillMaxWidth().padding(top = 7.dp, bottom = 8.dp),
+                    decorationBox = { inner ->
+                        if (draft.name.isEmpty()) Text(
+                            stringResource(R.string.editor_optional),
+                            fontSize = 16.sp, color = PulseColors.textMuted,
                         )
-                    }
-                }
-
-                HorizontalDivider(color = PulseColors.borderSubtle)
-
-                Column(
-                    Modifier.padding(vertical = 10.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    Text(
-                        stringResource(R.string.editor_sex),
-                        fontSize = 14.sp,
-                        fontWeight = FontWeight.Medium,
-                        color = PulseColors.textPrimary,
-                    )
-                    SegmentedRow(
-                        options = listOf(stringResource(R.string.tristate_not_set), stringResource(R.string.sex_female), stringResource(R.string.sex_male), stringResource(R.string.sex_other)),
-                        selectedIndex = when (draft.sex?.lowercase()) {
-                            "female" -> 1
-                            "male" -> 2
-                            "other" -> 3
-                            else -> 0
-                        },
-                        onSelect = { index ->
-                            onDraftChange(
-                                draft.copy(sex = when (index) {
-                                    1 -> "female"
-                                    2 -> "male"
-                                    3 -> "other"
-                                    else -> null
-                                }),
-                            )
-                        },
-                    )
-                }
+                        inner()
+                    },
+                )
             }
         }
 
-        SectionHeaderCaps(stringResource(R.string.editor_body_metrics), action = {
-            Text(stringResource(R.string.editor_optional), fontSize = 12.sp, color = PulseColors.textMuted)
-        })
+        Text(
+            stringResource(R.string.editor_body_metrics),
+            fontSize = 13.sp, fontWeight = FontWeight.SemiBold,
+            color = PulseColors.textMuted,
+        )
         FormCard {
             Column {
                 PickerRow(
@@ -178,6 +141,64 @@ fun ProfileEditor(
                 )
             }
         }
+
+        if (compact) {
+            Row(
+                Modifier.fillMaxWidth().clip(RoundedCornerShape(10.dp))
+                    .clickable { showMore = !showMore }
+                    .padding(vertical = 8.dp, horizontal = 2.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Text(
+                    stringResource(R.string.editor_optional) + " · " + stringResource(R.string.editor_sex),
+                    fontSize = 13.sp, color = PulseColors.textSecondary,
+                    modifier = Modifier.weight(1f),
+                )
+                Icon(
+                    if (showMore) Icons.Filled.ExpandLess else Icons.Filled.ExpandMore,
+                    contentDescription = null, tint = PulseColors.textMuted,
+                )
+            }
+        }
+
+        if (showMore) {
+            if (compact && showUnits) {
+                FormCard {
+                    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                        Text(stringResource(R.string.editor_measurement_units), fontSize = 14.sp,
+                            fontWeight = FontWeight.Medium, color = PulseColors.textPrimary)
+                        SegmentedRow(
+                            options = listOf(stringResource(R.string.units_metric), stringResource(R.string.units_imperial)),
+                            selectedIndex = if (draft.units == UnitSystem.METRIC) 0 else 1,
+                            onSelect = { index -> onDraftChange(draft.copy(units = if (index == 0) UnitSystem.METRIC else UnitSystem.IMPERIAL)) },
+                        )
+                    }
+                }
+            }
+            FormCard {
+                Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Text(stringResource(R.string.editor_sex), fontSize = 14.sp,
+                        fontWeight = FontWeight.Medium, color = PulseColors.textPrimary)
+                    SegmentedRow(
+                        options = listOf(stringResource(R.string.tristate_not_set), stringResource(R.string.sex_female), stringResource(R.string.sex_male), stringResource(R.string.sex_other)),
+                        selectedIndex = when (draft.sex?.lowercase()) {
+                            "female" -> 1
+                            "male" -> 2
+                            "other" -> 3
+                            else -> 0
+                        },
+                        onSelect = { index ->
+                            onDraftChange(draft.copy(sex = when (index) {
+                                1 -> "female"
+                                2 -> "male"
+                                3 -> "other"
+                                else -> null
+                            }))
+                        },
+                    )
+                }
+            }
+        }
     }
 
     when (activePicker) {
@@ -196,7 +217,7 @@ fun ProfileEditor(
             initialValue = draft.heightDisplayValue,
             fallback = if (draft.units == UnitSystem.METRIC) 175 else 69,
             label = { value ->
-                if (draft.units == UnitSystem.METRIC) L10n.get(R.string.value_cm, value) else "${value / 12}' ${value % 12}\""
+                if (draft.units == UnitSystem.METRIC) L10n.get(R.string.value_cm, value) else "${value / 12}' ${value % 12}\\""
             },
             onSave = { onDraftChange(draft.settingHeight(it)) },
             onDismiss = { activePicker = null },
