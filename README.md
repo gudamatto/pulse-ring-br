@@ -8,7 +8,7 @@
 [![Kotlin](https://img.shields.io/badge/Kotlin-Android-00A85A?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
 [![Status](https://img.shields.io/badge/status-em%20desenvolvimento-168A50)](https://github.com/gudamatto/pulse-ring-br)
 
-[Visão geral](#-visão-geral) • [Capturas de tela](#-capturas-de-tela) • [Recursos](#-recursos) • [Compilação](#-compilação) • [Compatibilidade](#-compatibilidade) • [Créditos](#-créditos)
+[Visão geral](#-visão-geral) • [Download APK](#-download-e-instalação-apk) • [Capturas de tela](#-capturas-de-tela) • [Recursos](#-recursos) • [Compilação](#-compilação) • [Compatibilidade](#-compatibilidade) • [Créditos](#-créditos)
 
 </div>
 
