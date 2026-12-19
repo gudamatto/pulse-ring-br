@@ -23,11 +23,11 @@
 
 ### PULSELOOP-BR — Release Candidate
 
-[![Baixar APK](https://img.shields.io/badge/BAIXAR_APK-Release_Candidate-19A463?style=for-the-badge&logo=android&logoColor=white)](https://github.com/gudamatto/pulse-ring-br/actions/runs/50541218964/artifacts/17331456530)
+[![Baixar APK](https://img.shields.io/badge/BAIXAR_APK-Release_Candidate-19A463?style=for-the-badge&logo=android&logoColor=white)](https://github.com/gudamatto/pulse-ring-br/actions/runs/50545384660/artifacts/17332124291)
 
 **Build:** `2.7.0-br.1-RC` · **Android:** 8.0 ou superior · **Pacote:** `br.com.pulseringbr.rc`
 
-[Baixar artefato APK (ZIP)](https://github.com/gudamatto/pulse-ring-br/actions/runs/50541218964/artifacts/17331456530) · [Ver execução e validação](https://github.com/gudamatto/pulse-ring-br/actions/runs/50541218964)
+[Baixar artefato APK (ZIP)](https://github.com/gudamatto/pulse-ring-br/actions/runs/50545384660/artifacts/17332124291) · [Ver execução e validação](https://github.com/gudamatto/pulse-ring-br/actions/runs/50545384660)
 
 </div>
 
@@ -37,7 +37,7 @@
 3. No Android, permita temporariamente a instalação de aplicativos pela fonte usada para abrir o APK.
 4. Abra o APK extraído e conclua a instalação.
 
-> **Importante:** este é um Release Candidate compilado para validação, assinado com a chave de depuração do CI. Não é uma publicação estável assinada com a chave definitiva. O identificador da versão RC termina em `.rc`, portanto ela pode coexistir com outra instalação do aplicativo. O artefato do GitHub Actions expira em **18/01/2027**. Não compartilhe o link como download permanente.
+> **Importante:** este é um Release Candidate compilado para validação, assinado com a chave de depuração do CI. Não é uma publicação estável assinada com a chave definitiva. O identificador da versão RC termina em `.rc`, portanto ela pode coexistir com outra instalação do aplicativo. Este artefato do GitHub Actions expira em **18/01/2027**. Não compartilhe o link como download permanente.
 
 ---
 
@@ -53,7 +53,6 @@ O objetivo é oferecer uma experiência localizada para conexão e acompanhament
 - Descoberta e conexão de dispositivos por Bluetooth Low Energy (BLE).
 - Painel Hoje com métricas e indicadores de saúde disponíveis no dispositivo.
 - Exibição de BPM/frequência cardíaca quando fornecida pelo anel.
-- Contexto de clima local obtido pela localização do Android e serviço Open-Meteo; não representa temperatura corporal.
 - Interface e textos adaptados para português brasileiro.
 - Integração contínua e geração automatizada de APK pelo GitHub Actions.
 
@@ -97,7 +96,7 @@ A disponibilidade e a precisão das métricas dependem do modelo do anel, firmwa
 2. Identificador Android independente para a distribuição.
 3. Tradução e ajustes de interface para português brasileiro.
 4. Documentação e instruções de compilação localizadas.
-5. Ajustes de experiência e recursos complementares, incluindo clima local.
+5. Ajustes de experiência e recursos complementares, incluindo a reorganização dos cards do painel Hoje e a exibição isolada do BPM mais recente.
 6. Workflows próprios de CI e geração de Release Candidate.
 7. Preservação dos créditos e avisos de licença do projeto-base.
 
@@ -134,7 +133,7 @@ Para gerar o Release Candidate:
 
 O aplicativo não é um dispositivo médico e não substitui avaliação profissional. Métricas fornecidas por smart rings são estimativas e podem variar conforme hardware, firmware, ajuste e condições de uso. Não utilize os dados como diagnóstico.
 
-O recurso de clima local utiliza a localização do Android, mediante permissão, para consultar condições ambientais. Essa temperatura é a do ambiente/localidade, não a temperatura corporal.
+A tela Hoje não consulta localização nem exibe dados de temperatura. As métricas apresentadas dependem dos dados efetivamente fornecidos pelo dispositivo conectado.
 
 ## 🤝 Créditos e licença
 
