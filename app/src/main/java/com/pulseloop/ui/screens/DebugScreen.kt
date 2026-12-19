@@ -12,6 +12,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import com.pulseloop.R
 import com.pulseloop.BuildConfig
 import com.pulseloop.data.PulseLoopDatabase
 import com.pulseloop.data.entity.RawPacketEntity
