@@ -1,4 +1,22 @@
-![Pulse Ring BR](assets/pulse-ring-br-banner.svg)
+![Pulse Ring BR](assets/pulse-ring-br-banner.svg)\n
+<div align="center">
+
+# ⬇️ DOWNLOAD DO PULSE RING BR
+
+### 📲 APK para Android
+
+[![Baixar APK](https://img.shields.io/badge/BAIXAR_APK-Download_direto-00B86B?style=for-the-badge&logo=android&logoColor=white)](https://github.com/gudamatto/pulse-ring-br/actions/runs/50531862256/artifacts/17327592392)
+
+**Versão 2.7.0-br.1** · Android 8.0 ou superior · Build concluído com sucesso
+
+[ Abrir página do artefato e baixar ZIP ](https://github.com/gudamatto/pulse-ring-br/actions/runs/50531862256/artifacts/17327592392)
+
+</div>
+
+> **Instalação:** baixe o ZIP, extraia o APK e abra-o no Android. Se houver bloqueio, consulte a seção [Download e instalação](#-download-e-instalação-apk) para orientações. Instale somente arquivos obtidos deste repositório.
+
+---
+
 
 <div align="center">
 
