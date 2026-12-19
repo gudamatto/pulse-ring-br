@@ -1371,4 +1371,7 @@
     <string name="about_contact_label">Contato</string>
     <string name="about_github_label">GitHub</string>
     <string name="about_app_brand">Pulse Ring BR</string>
+
+    <string name="hc_rationale_title">Como o Pulse Ring BR usa o Health Connect</string>
+    <string name="hc_rationale_body">O Pulse Ring BR pode exportar seus dados de saúde para o Health Connect, permitindo que outros aplicativos e painéis escolhidos por você os exibam. Os tipos de dados exportados são: frequência cardíaca, frequência cardíaca em repouso, saturação de oxigênio, variabilidade da frequência cardíaca, temperatura corporal, frequência respiratória, pressão arterial, glicemia, VO₂ máximo, sono, passos, calorias de atividade e distância, treinos concluídos com rotas GPS e refeições registradas (nutrição).\n\nA maioria desses dados vem do seu anel; pressão arterial, glicemia e refeições são informações que você registra manualmente no Pulse Ring BR.\n\n· A exportação é somente de gravação: o Pulse Ring BR nunca lê dados do Health Connect.\n· Os registros recebem um identificador estável do Pulse Ring BR. Assim, ao exportar novamente a mesma medição, ela é substituída em vez de duplicada.\n· Você controla a exportação pelo botão geral e pelas opções de cada tipo de dado em Configurações → Health Connect. Também pode revogar as permissões a qualquer momento no aplicativo Health Connect.</string>
 </resources>
