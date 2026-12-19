@@ -2,15 +2,17 @@ package com.pulseloop.coach.summaries
 
 import com.pulseloop.coach.context.CoachLanguage
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertNull
 import org.junit.Test
 
 class SummaryLanguageSignatureTest {
-    @Test fun englishAddsNothingToTheSignature() {
-        // JVM tests resolve the default (English) strings.xml.
-        assertNull(CoachLanguage.languageName())
-        assertEquals("", CoachLanguage.directive())
-        assertEquals("", CoachSummaryContextBuilder.languageSuffix(null))
+    @Test fun defaultPortugueseLanguageIsIncludedInTheSignature() {
+        // The repository's default strings.xml declares Portuguese as the app language.
+        assertEquals("Portuguese", CoachLanguage.languageName())
+        assertEquals(
+            "\n\nWrite all replies in Portuguese — the user's app language — even though these instructions and the data you receive are in English. Keep numbers, units and proper names as they are.",
+            CoachLanguage.directive(),
+        )
+        assertEquals("|lang=Portuguese", CoachSummaryContextBuilder.languageSuffix(CoachLanguage.languageName()))
     }
 
     @Test fun languageRoundTripsThroughTheSignature() {
