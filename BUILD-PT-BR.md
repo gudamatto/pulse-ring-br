@@ -1,11 +1,12 @@
-# Compilar o Pulse Ring BR
+# Compilar o PULSELOOP-BR
 
 ## Requisitos locais
-- JDK 17 (recomendado para Android Gradle Plugin 8.9.1)
-- Android SDK com Android SDK Platform 36 e Build Tools compatíveis
-- Conexão à internet na primeira compilação para baixar Gradle e dependências Maven
 
-## Gerar APK de teste
+- JDK 17.
+- Android SDK com Android SDK Platform 36 e Build Tools compatíveis.
+- Conexão com a internet na primeira compilação para baixar Gradle e dependências Maven.
+
+## Gerar APK de depuração
 
 ```bash
 ./gradlew --no-daemon :app:assembleDebug
@@ -15,15 +16,32 @@ O APK será gerado em:
 
 `app/build/outputs/apk/debug/app-debug.apk`
 
-O APK debug é assinado automaticamente com a chave de depuração do Android e pode ser instalado para testes.
+O build debug utiliza a chave de depuração do Android e é destinado a testes.
 
-## Compilação na nuvem (GitHub Actions)
+## Gerar Release Candidate
 
-O workflow `.github/workflows/pulse-ring-br-apk.yml` compila o APK quando enviado à branch `main` ou quando iniciado manualmente em **Actions → Pulse Ring BR - Build APK → Run workflow**.
+```bash
+./gradlew --no-daemon :app:assembleReleaseCandidate
+```
 
-Depois da execução, baixe `pulse-ring-br-debug-apk` na seção **Artifacts**.
+O Release Candidate é uma compilação não depurável, instalada com o identificador `br.com.pulseringbr.rc` e assinada com a chave debug do ambiente de CI. É destinado à validação antes de uma publicação estável; não equivale a uma versão de produção assinada com a chave definitiva.
+
+## Compilação pelo GitHub Actions
+
+O repositório possui workflows para testes, compilação debug e geração do Release Candidate.
+
+- [Verificar integração contínua](https://github.com/gudamatto/pulse-ring-br/actions/workflows/ci.yml)
+- [Ver builds e artefatos](https://github.com/gudamatto/pulse-ring-br/actions)
+
+Na execução concluída, abra **Artifacts** e baixe o artefato correspondente. O link de download do README aponta para o Release Candidate validado em 19/12/2026. Artefatos do Actions têm prazo de retenção e não substituem uma publicação permanente em GitHub Releases.
+
+## Assinatura de produção
+
+A variante `release` exige um keystore e credenciais de assinatura fornecidos por variáveis de ambiente ou por `local.properties` (arquivo não versionado). Nunca envie keystores, senhas ou chaves privadas ao repositório.
 
 ## Observações
-- O APK debug não é uma versão de distribuição assinada com chave própria.
-- Para atualizações instaláveis sobre a mesma versão, será necessário manter uma chave de assinatura privada e segura.
-- Não coloque senhas ou keystores no repositório.
+
+- APK debug e Release Candidate usam assinatura de depuração.
+- Uma versão de produção precisa ser assinada com a chave privada definitiva.
+- Para atualizar uma instalação de produção, mantenha a mesma chave de assinatura.
+- A compatibilidade com cada smart ring deve ser validada em hardware e firmware reais.
