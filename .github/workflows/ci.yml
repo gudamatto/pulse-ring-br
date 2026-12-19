@@ -30,9 +30,9 @@ jobs:
         with:
           cache-provider: basic
       - name: Unit tests
-        run: ./gradlew --no-daemon testDebugUnitTest
+        run: bash ./gradlew --no-daemon testDebugUnitTest
       - name: Build debug APK
-        run: ./gradlew --no-daemon :app:assembleDebug
+        run: bash ./gradlew --no-daemon :app:assembleDebug
       - name: Upload test APK
         uses: actions/upload-artifact@v7
         with:
