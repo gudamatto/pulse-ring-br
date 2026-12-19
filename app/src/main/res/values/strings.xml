@@ -1341,4 +1341,42 @@
 
     <string name="hc_rationale_title">How Pulse Ring BR uses Health Connect</string>
     <string name="hc_rationale_body">Pulse Ring BR can export your health data to Health Connect, so other apps and dashboards you choose can show it. The data types it writes are: heart rate, resting heart rate, oxygen saturation, heart rate variability, body temperature, respiratory rate, blood pressure, blood glucose, VO₂ max, sleep, steps, activity calories and distance, finished workouts with GPS routes, and logged meals (nutrition).\n\nMost of these come from your ring; blood pressure, blood glucose and meals are values you log yourself in Pulse Ring BR.\n\n· The export is write-only: Pulse Ring BR never reads data back from Health Connect.\n· Records carry a stable Pulse Ring BR identifier, so re-exporting the same reading replaces it instead of duplicating it.\n· You control the export: the master toggle and per-data-type switches in Settings → Health Connect, and you can revoke any permission at any time in the Health Connect app.</string>
+
+    <string name="debug_title">Debug</string>
+    <string name="debug_back">Back</string>
+    <string name="debug_ring_events">Ring Events</string>
+    <string name="debug_recent_events">%1$d recent</string>
+    <string name="debug_event_description">Connection, command and reply events, stored as they happen. Times are local.</string>
+    <string name="debug_sync_now">Sync Now</string>
+    <string name="debug_connect_query">Connect + Query</string>
+    <string name="debug_no_events">No events yet. Sync the ring or trigger a measurement to see data.</string>
+    <string name="debug_show_fewer_events">Show fewer events</string>
+    <string name="debug_show_more_events">Show more events</string>
+    <string name="debug_raw_packets">Raw Packets</string>
+    <string name="debug_packets_captured">%1$d packets captured</string>
+    <string name="debug_packet_direction">↓ = ring → app (response)   ↑ = app → ring (command)</string>
+    <string name="debug_hide_packets">Hide packets</string>
+    <string name="debug_show_recent_packets">Show recent packets</string>
+    <string name="debug_database">Database</string>
+    <string name="debug_database_description">Row counts include demo and real rows. Tap a table to see its newest rows. Stored health rows are never included in a diagnostics export.</string>
+    <string name="debug_rows_count">%1$d rows</string>
+    <string name="debug_see_raw_packets">See Raw Packets above.</string>
+    <string name="debug_see_ring_events">See Ring Events above.</string>
+    <string name="debug_no_rows">No rows to display.</string>
+    <string name="debug_diagnostics">Diagnostics</string>
+    <string name="debug_export_description">Export app, device, and wearable logs as JSON.</string>
+    <string name="debug_mask_sensitive">Mask sensitive data</string>
+    <string name="debug_mask_on">Removes health values, ring serial &amp; MAC addresses. Keeps models, opcodes &amp; errors.</string>
+    <string name="debug_mask_off">OFF — includes full unmasked BLE frames (for protocol debugging only).</string>
+    <string name="debug_export_failed">Could not export diagnostics.</string>
+    <string name="debug_export_diagnostics">Export Diagnostics</string>
+    <string name="debug_export_full">Export Full (Unmasked)</string>
+    <string name="debug_app_info">App Info</string>
+    <string name="debug_port_ios">Port from iOS · Open Source</string>
+    <string name="about_maintainer_title">Developer</string>
+    <string name="about_maintainer_name">Damatto</string>
+    <string name="about_maintainer_role">Independent development · DBA and Data Engineer</string>
+    <string name="about_contact_label">Contact</string>
+    <string name="about_github_label">GitHub</string>
+    <string name="about_app_brand">Pulse Ring BR</string>
 </resources>
