@@ -83,7 +83,7 @@ fun TodayScreen(
     fun refreshLocalWeather() {
         scope.launch {
             weatherLoading = true
-            localWeather = weatherService.snapshot()
+            localWeather = weatherService.snapshot(force = true)
             weatherLoading = false
         }
     }
