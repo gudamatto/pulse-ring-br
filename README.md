@@ -1,123 +1,150 @@
-![Pulse Ring BR](assets/pulse-ring-br-banner.svg)
+![PULSELOOP-BR](assets/pulse-ring-br-banner.svg)
 
 <div align="center">
 
-# ⬇️ DOWNLOAD DO PULSE RING BR
-
-### 📲 APK de validação para Android
-
-[![Baixar APK de validação](https://img.shields.io/badge/APK_DEBUG-Build_sucesso-00B86B?style=for-the-badge&logo=android&logoColor=white)](https://github.com/gudamatto/pulse-ring-br/actions/runs/50534975669)
-
-**Versão de desenvolvimento 2.7.0-br.1** · Android 8.0 ou superior
-
-[ Abrir execução do GitHub Actions e baixar o artefato ZIP ](https://github.com/gudamatto/pulse-ring-br/actions/runs/50534975669)
-
-</div>
-
-> **Instalação:** abra a execução acima, entre em Artifacts e baixe `pulse-ring-br-debug-apk`. Extraia o ZIP e instale o APK. Esta é uma compilação **debug para validação**, não uma versão estável de produção. O artefato expira conforme a retenção do GitHub Actions.
-
-> **Versão estável:** a publicação de uma versão estável assinada será feita após configurar e validar a chave de assinatura de produção. Não instale builds debug como atualização de uma versão release: as assinaturas são diferentes.
-
----
-
-
-<div align="center">
+# 🇧🇷 PULSELOOP-BR
 
 **Smart rings no Android, com uma experiência em português brasileiro.**
 
-[![Android](https://img.shields.io/badge/Android-26%2B-00B86B?logo=android&logoColor=white)](https://developer.android.com/)
-[![Kotlin](https://img.shields.io/badge/Kotlin-Android-00A85A?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
-[![Status](https://img.shields.io/badge/status-em%20desenvolvimento-168A50)](https://github.com/gudamatto/pulse-ring-br)
+[![Android](https://img.shields.io/badge/Android-8.0%2B-3DDC84?logo=android&logoColor=white)](https://developer.android.com/)
+[![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
+[![CI](https://img.shields.io/badge/CI-passing-2ea44f?logo=githubactions&logoColor=white)](https://github.com/gudamatto/pulse-ring-br/actions)
+[![License](https://img.shields.io/badge/license-see%20LICENSE-blue)](LICENSE)
 
-[Visão geral](#-visão-geral) • [Download APK](#-download-e-instalação-apk) • [Capturas de tela](#-capturas-de-tela) • [Recursos](#-recursos) • [Compilação](#-compilação) • [Compatibilidade](#-compatibilidade) • [Créditos](#-créditos)
+[⬇️ Download APK](#-download-apk) · [Recursos](#-recursos) · [Compatibilidade](#-compatibilidade) · [Compilação](#-compilação)
 
 </div>
+
+---
+
+## ⬇️ Download APK
+
+<div align="center">
+
+### PULSELOOP-BR — Release Candidate
+
+[![Baixar APK](https://img.shields.io/badge/BAIXAR_APK-Release_Candidate-19A463?style=for-the-badge&logo=android&logoColor=white)](https://github.com/gudamatto/pulse-ring-br/actions/runs/50541218964/artifacts/17331456530)
+
+**Build:** `2.7.0-br.1-RC` · **Android:** 8.0 ou superior · **Pacote:** `br.com.pulseringbr.rc`
+
+[Baixar artefato APK (ZIP)](https://github.com/gudamatto/pulse-ring-br/actions/runs/50541218964/artifacts/17331456530) · [Ver execução e validação](https://github.com/gudamatto/pulse-ring-br/actions/runs/50541218964)
+
+</div>
+
+**Instalação**
+1. Baixe o artefato `pulse-ring-br-release-candidate-apk`.
+2. Extraia o arquivo ZIP.
+3. No Android, permita temporariamente a instalação de aplicativos pela fonte usada para abrir o APK.
+4. Abra o APK extraído e conclua a instalação.
+
+> **Importante:** este é um Release Candidate compilado para validação, assinado com a chave de depuração do CI. Não é uma publicação estável assinada com a chave definitiva. O identificador da versão RC termina em `.rc`, portanto ela pode coexistir com outra instalação do aplicativo. O artefato do GitHub Actions expira em **18/01/2027**. Não compartilhe o link como download permanente.
 
 ---
 
 ## 🇧🇷 Visão geral
 
-O **Pulse Ring BR** é uma derivação comunitária do [PulseLoop Android](https://github.com/foureight84/PulseLoopAndroid), com identidade própria e foco na localização da experiência para o público brasileiro.
+O **PULSELOOP-BR** é uma derivação comunitária do [PulseLoop Android](https://github.com/foureight84/PulseLoopAndroid), adaptada e traduzida para português brasileiro, com identidade e distribuição Android próprias.
 
-O projeto reúne recursos Android para conexão e acompanhamento de dados de smart rings. A tradução, os ajustes desta derivação e a compatibilidade com modelos específicos continuam em desenvolvimento e validação.
+O objetivo é oferecer uma experiência localizada para conexão e acompanhamento de dados de smart rings, preservando a base técnica e os créditos do projeto de origem.
 
-> **Transparência:** as imagens abaixo são capturas presentes no projeto. Elas ilustram telas da aplicação, mas não representam garantia de que todos os recursos estejam funcionais em todos os anéis.
+## ✨ Recursos
+
+- Aplicativo Android nativo desenvolvido com Kotlin e Jetpack Compose.
+- Descoberta e conexão de dispositivos por Bluetooth Low Energy (BLE).
+- Painel Hoje com métricas e indicadores de saúde disponíveis no dispositivo.
+- Exibição de BPM/frequência cardíaca quando fornecida pelo anel.
+- Contexto de clima local obtido pela localização do Android e serviço Open-Meteo; não representa temperatura corporal.
+- Interface e textos adaptados para português brasileiro.
+- Integração contínua e geração automatizada de APK pelo GitHub Actions.
+
+A disponibilidade e a precisão das métricas dependem do modelo do anel, firmware, protocolo e permissões concedidas no Android. Recursos ainda precisam de validação em dispositivos reais.
 
 ## 📱 Capturas de tela
 
-> **Mockups ilustrativos:** as imagens abaixo foram criadas para apresentar a proposta visual do PULSELOOP-BR. Não são capturas de telas reais do aplicativo nem comprovam a disponibilidade das métricas ou a compatibilidade com dispositivos.
+> As imagens abaixo são **mockups ilustrativos** da proposta visual. Não são capturas reais do aplicativo e não comprovam compatibilidade ou funcionamento de métricas.
 
 <p align="center">
-  <img src="screenshots/mockup-hoje.svg" alt="Mockup ilustrativo da tela Hoje do Pulse Ring BR" width="31%" />
-  <img src="screenshots/mockup-saude.svg" alt="Mockup ilustrativo de sinais vitais" width="31%" />
-  <img src="screenshots/mockup-sono.svg" alt="Mockup ilustrativo de análise do sono" width="31%" />
+  <img src="screenshots/mockup-hoje.svg" alt="Mockup ilustrativo da tela Hoje" width="31%" />
+  <img src="screenshots/mockup-saude.svg" alt="Mockup ilustrativo de saúde" width="31%" />
+  <img src="screenshots/mockup-sono.svg" alt="Mockup ilustrativo de sono" width="31%" />
 </p>
-
 <p align="center">
-  <img src="screenshots/mockup-atividades.svg" alt="Mockup ilustrativo de atividades físicas" width="31%" />
-  <img src="screenshots/mockup-dispositivo.svg" alt="Mockup ilustrativo de conexão com smart ring" width="31%" />
+  <img src="screenshots/mockup-atividades.svg" alt="Mockup ilustrativo de atividades" width="31%" />
+  <img src="screenshots/mockup-dispositivo.svg" alt="Mockup ilustrativo de dispositivo" width="31%" />
 </p>
 
-
-## ✨ Recursos do projeto
-
-- Estrutura Android nativa baseada em Kotlin.
-- Fluxo de descoberta e conexão Bluetooth Low Energy (BLE).
-- Telas para acompanhamento de métricas e informações do smart ring.
-- Base de código e documentação em processo de adaptação para português brasileiro.
-- Pipeline de integração contínua para validar a compilação Android.
-
-A disponibilidade de cada métrica depende do dispositivo, firmware e protocolo BLE utilizado.
-
-## 🧩 Identidade desta derivação
+## 🧩 Identidade e tecnologia
 
 | Campo | Informação |
 |---|---|
-| Aplicativo | **Pulse Ring BR** |
-| Mantenedor | Damatto |
-| Pacote Android | `br.com.pulseringbr` |
-| Versão da derivação | `2.7.0-br.1` |
-| versionCode | `41` |
-| Plataforma | Android |
-| Idioma | Português do Brasil — adaptação em andamento |
-| Repositório | [github.com/gudamatto/pulse-ring-br](https://github.com/gudamatto/pulse-ring-br) |
+| Nome | **PULSELOOP-BR** |
+| Desenvolvedor / mantenedor | Gustavo Damatto |
+| Perfil técnico | DBA · Data Engineer · Arquiteto de Dados |
+| Application ID base | `br.com.pulseringbr` |
+| Versão base do código | `2.7.0-br.1` |
+| versionCode base | `41` |
+| Android mínimo | 8.0 (API 26) |
+| compileSdk | 36 |
+| targetSdk | 35 |
+| Linguagem | Kotlin |
+| Interface | Jetpack Compose |
+| Java | 17 |
+| Repositório | [gudamatto/pulse-ring-br](https://github.com/gudamatto/pulse-ring-br) |
 
 ### O que foi adaptado
 
-1. Identidade visual e nome da distribuição.
-2. Identificador Android independente: `br.com.pulseringbr`.
-3. Versionamento próprio para esta derivação.
-4. README e documentação contextualizados para português brasileiro.
-5. Workflow dedicado à compilação de APK de depuração.
-6. Preservação dos créditos e avisos de licença do projeto de origem.
+1. Identidade visual e nome da distribuição PULSELOOP-BR.
+2. Identificador Android independente para a distribuição.
+3. Tradução e ajustes de interface para português brasileiro.
+4. Documentação e instruções de compilação localizadas.
+5. Ajustes de experiência e recursos complementares, incluindo clima local.
+6. Workflows próprios de CI e geração de Release Candidate.
+7. Preservação dos créditos e avisos de licença do projeto-base.
 
 ## 🔬 Compatibilidade
 
 O primeiro dispositivo em investigação é o **ZRSE ZR001**, anunciado no Bluetooth como `AIR`.
 
-Durante a inspeção BLE foram observados serviços e características proprietários, incluindo `0x56FF`, `0xFEF5` e `0xFF12`. Esses indícios ajudam a orientar a investigação do protocolo, mas **não comprovam compatibilidade funcional completa**.
+Foram observados serviços e características BLE proprietários, incluindo `0x56FF`, `0xFEF5` e `0xFF12`. Esses indícios orientam a investigação do protocolo, mas **não comprovam compatibilidade funcional completa**.
 
-A leitura de temperatura e o funcionamento de todas as métricas ainda não estão confirmados. A compatibilidade deve ser validada por modelo e firmware.
+A compatibilidade deve ser validada por modelo e firmware. Não há garantia de que todas as métricas estejam disponíveis em todos os smart rings.
 
 ## 🛠️ Compilação
 
 Consulte o guia [BUILD-PT-BR.md](BUILD-PT-BR.md).
 
-O repositório contém workflows do GitHub Actions para integração contínua e geração de APK de depuração. A existência do workflow não significa que cada build já tenha sido concluído com sucesso.
+Requisitos principais:
+- JDK 17.
+- Android SDK Platform 36.
+- Gradle Wrapper incluído no repositório.
+
+Para compilar localmente:
+
+```bash
+./gradlew --no-daemon :app:assembleDebug
+```
+
+Para gerar o Release Candidate:
+
+```bash
+./gradlew --no-daemon :app:assembleReleaseCandidate
+```
 
 ## 🔐 Privacidade e saúde
 
-O Pulse Ring BR não é um dispositivo médico e não substitui avaliação profissional. Métricas de smart rings são estimativas e podem variar conforme hardware, firmware, ajuste no dedo e condições de uso. Não utilize os dados do aplicativo como diagnóstico.
+O aplicativo não é um dispositivo médico e não substitui avaliação profissional. Métricas fornecidas por smart rings são estimativas e podem variar conforme hardware, firmware, ajuste e condições de uso. Não utilize os dados como diagnóstico.
+
+O recurso de clima local utiliza a localização do Android, mediante permissão, para consultar condições ambientais. Essa temperatura é a do ambiente/localidade, não a temperatura corporal.
 
 ## 🤝 Créditos e licença
 
-Este projeto deriva do **[PulseLoop Android](https://github.com/foureight84/PulseLoopAndroid)**. Os créditos, avisos e termos de licença do projeto original foram preservados no repositório.
+Este projeto deriva do **[PulseLoop Android](https://github.com/foureight84/PulseLoopAndroid)**. Os créditos, avisos e termos de licença do projeto original foram preservados.
 
 - [Licença](LICENSE)
 - [Atribuição e histórico de modificações](ATTRIBUTION.md)
 - [README original do projeto-base](README.upstream.md)
 
-O Pulse Ring BR é uma derivação comunitária independente, sem afiliação ou endosso dos mantenedores do PulseLoop.
+O PULSELOOP-BR é uma derivação comunitária independente, sem afiliação ou endosso dos mantenedores do PulseLoop.
 
 ## 💬 Contribuições
 
@@ -127,7 +154,7 @@ Sugestões, relatos de bugs e informações sobre compatibilidade são bem-vindo
 
 <div align="center">
 
-**Pulse Ring BR 🇧🇷**  
-*Uma iniciativa comunitária para aproximar smart rings da experiência Android em português.*
+**PULSELOOP-BR 🇧🇷**  
+*Tecnologia wearable com uma experiência Android em português.*
 
 </div>
