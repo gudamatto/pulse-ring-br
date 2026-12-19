@@ -1332,4 +1332,36 @@
     <string name="trends_goal_calories">Meta %1$s cal</string>
     <string name="trends_what_this_means">O QUE ISSO SIGNIFICA</string>
     <string name="trends_explainer_body">Cada barra representa o total de um dia (ou a média diária de um mês, na visão anual). A linha tracejada representa sua meta diária — barras acima dela indicam os dias em que você atingiu a meta. O valor no topo mostra sua média no período.</string>
+
+    <string name="debug_title">Diagnóstico</string>
+    <string name="debug_back">Voltar</string>
+    <string name="debug_ring_events">Eventos do anel</string>
+    <string name="debug_recent_events">%1$d recentes</string>
+    <string name="debug_event_description">Eventos de conexão, comandos e respostas, armazenados conforme acontecem. Os horários seguem o horário local.</string>
+    <string name="debug_sync_now">Sincronizar agora</string>
+    <string name="debug_connect_query">Conectar e consultar</string>
+    <string name="debug_no_events">Nenhum evento ainda. Sincronize o anel ou inicie uma medição para visualizar os dados.</string>
+    <string name="debug_show_fewer_events">Mostrar menos eventos</string>
+    <string name="debug_show_more_events">Mostrar mais eventos</string>
+    <string name="debug_raw_packets">Pacotes brutos</string>
+    <string name="debug_packets_captured">%1$d pacotes capturados</string>
+    <string name="debug_packet_direction">↓ = anel → aplicativo (resposta)   ↑ = aplicativo → anel (comando)</string>
+    <string name="debug_hide_packets">Ocultar pacotes</string>
+    <string name="debug_show_recent_packets">Mostrar pacotes recentes</string>
+    <string name="debug_database">Banco de dados</string>
+    <string name="debug_database_description">As contagens incluem registros de demonstração e reais. Toque em uma tabela para ver os registros mais recentes. Os registros de saúde armazenados nunca são incluídos na exportação de diagnóstico.</string>
+    <string name="debug_rows_count">%1$d registros</string>
+    <string name="debug_see_raw_packets">Consulte Pacotes brutos acima.</string>
+    <string name="debug_see_ring_events">Consulte Eventos do anel acima.</string>
+    <string name="debug_no_rows">Nenhum registro para exibir.</string>
+    <string name="debug_diagnostics">Diagnóstico</string>
+    <string name="debug_export_description">Exporte os registros do aplicativo, dispositivo e anel em formato JSON.</string>
+    <string name="debug_mask_sensitive">Ocultar dados sensíveis</string>
+    <string name="debug_mask_on">Remove valores de saúde, número de série do anel e endereços MAC. Mantém modelos, códigos de operação e erros.</string>
+    <string name="debug_mask_off">DESATIVADO — inclui quadros BLE completos sem mascaramento (somente para depuração do protocolo).</string>
+    <string name="debug_export_failed">Não foi possível exportar os dados de diagnóstico.</string>
+    <string name="debug_export_diagnostics">Exportar diagnóstico</string>
+    <string name="debug_export_full">Exportar completo (sem mascaramento)</string>
+    <string name="debug_app_info">Informações do aplicativo</string>
+    <string name="debug_port_ios">Portado do iOS · Código aberto</string>
 </resources>
