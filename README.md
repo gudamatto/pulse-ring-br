@@ -1,19 +1,22 @@
-![Pulse Ring BR](assets/pulse-ring-br-banner.svg)\n
+![Pulse Ring BR](assets/pulse-ring-br-banner.svg)
+
 <div align="center">
 
 # ⬇️ DOWNLOAD DO PULSE RING BR
 
-### 📲 APK para Android
+### 📲 APK de validação para Android
 
-[![Baixar APK](https://img.shields.io/badge/BAIXAR_APK-Download_direto-00B86B?style=for-the-badge&logo=android&logoColor=white)](https://github.com/gudamatto/pulse-ring-br/actions/runs/50531862256/artifacts/17327592392)
+[![Baixar APK de validação](https://img.shields.io/badge/APK_DEBUG-Build_sucesso-00B86B?style=for-the-badge&logo=android&logoColor=white)](https://github.com/gudamatto/pulse-ring-br/actions/runs/50534975669)
 
-**Versão 2.7.0-br.1** · Android 8.0 ou superior · Build concluído com sucesso
+**Versão de desenvolvimento 2.7.0-br.1** · Android 8.0 ou superior
 
-[ Abrir página do artefato e baixar ZIP ](https://github.com/gudamatto/pulse-ring-br/actions/runs/50531862256/artifacts/17327592392)
+[ Abrir execução do GitHub Actions e baixar o artefato ZIP ](https://github.com/gudamatto/pulse-ring-br/actions/runs/50534975669)
 
 </div>
 
-> **Instalação:** baixe o ZIP, extraia o APK e abra-o no Android. Se houver bloqueio, consulte a seção [Download e instalação](#-download-e-instalação-apk) para orientações. Instale somente arquivos obtidos deste repositório.
+> **Instalação:** abra a execução acima, entre em Artifacts e baixe `pulse-ring-br-debug-apk`. Extraia o ZIP e instale o APK. Esta é uma compilação **debug para validação**, não uma versão estável de produção. O artefato expira conforme a retenção do GitHub Actions.
+
+> **Versão estável:** a publicação de uma versão estável assinada será feita após configurar e validar a chave de assinatura de produção. Não instale builds debug como atualização de uma versão release: as assinaturas são diferentes.
 
 ---
 
