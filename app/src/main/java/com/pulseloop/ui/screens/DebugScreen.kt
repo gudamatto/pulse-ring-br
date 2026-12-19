@@ -9,6 +9,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.pulseloop.BuildConfig
@@ -52,10 +53,10 @@ fun DebugScreen(viewModel: DiagnosticsViewModel, onBack: () -> Unit = {}) {
         contentWindowInsets = WindowInsets(0, 0, 0, 0),
         topBar = {
             TopAppBar(
-                title = { Text("Debug") },
+                title = { Text(stringResource(R.string.debug_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.Filled.ArrowBack, contentDescription = "Back")
+                        Icon(Icons.Filled.ArrowBack, contentDescription = stringResource(R.string.debug_back))
                     }
                 },
                 windowInsets = WindowInsets(0, 0, 0, 0),
@@ -65,9 +66,9 @@ fun DebugScreen(viewModel: DiagnosticsViewModel, onBack: () -> Unit = {}) {
         LazyColumn(Modifier.fillMaxSize().padding(padding).padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
             // ── Ring Event Log ──────────────────────────────────────────
             item {
-                DebugCard("Ring Events", trailing = "${events.size} recent") {
+                DebugCard(stringResource(R.string.debug_ring_events), trailing = stringResource(R.string.debug_recent_events, events.size)) {
                     Text(
-                        "Connection, command and reply events, stored as they happen. Times are local.",
+                        stringResource(R.string.debug_event_description),
                         style = MaterialTheme.typography.labelSmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.padding(bottom = 4.dp),
@@ -78,28 +79,28 @@ fun DebugScreen(viewModel: DiagnosticsViewModel, onBack: () -> Unit = {}) {
                             onClick = { viewModel.sync(connect = false) },
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
                         ) {
-                            Text("Sync Now", style = MaterialTheme.typography.labelSmall)
+                            Text(stringResource(R.string.debug_sync_now), style = MaterialTheme.typography.labelSmall)
                         }
                         OutlinedButton(
                             enabled = !busy,
                             onClick = { viewModel.sync(connect = true) },
                             contentPadding = PaddingValues(horizontal = 12.dp, vertical = 4.dp),
                         ) {
-                            Text("Connect + Query", style = MaterialTheme.typography.labelSmall)
+                            Text(stringResource(R.string.debug_connect_query), style = MaterialTheme.typography.labelSmall)
                         }
                     }
                     if (status.isNotBlank()) {
                         Text(status, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     if (events.isEmpty()) {
-                        Text("No events yet. Sync the ring or trigger a measurement to see data.",
+                        Text(stringResource(R.string.debug_no_events),
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.padding(top = 8.dp))
                     } else {
                         events.take(if (showAllEvents) 40 else 5).forEach { EventRow(it, timeFmt) }
                         TextButton(onClick = { showAllEvents = !showAllEvents }) {
-                            Text(if (showAllEvents) "Show fewer events" else "Show more events")
+                            Text(stringResource(if (showAllEvents) R.string.debug_show_fewer_events else R.string.debug_show_more_events))
                         }
                     }
                 }
@@ -107,12 +108,12 @@ fun DebugScreen(viewModel: DiagnosticsViewModel, onBack: () -> Unit = {}) {
 
             // ── Raw Packets ─────────────────────────────────────────────
             item {
-                DebugCard("Raw Packets") {
-                    Text("$packetCount packets captured", style = MaterialTheme.typography.bodyMedium)
-                    Text("↓ = ring → app (response)   ↑ = app → ring (command)",
+                DebugCard(stringResource(R.string.debug_raw_packets)) {
+                    Text(stringResource(R.string.debug_packets_captured, packetCount), style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(R.string.debug_packet_direction),
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     TextButton(onClick = { showPackets = !showPackets }) {
-                        Text(if (showPackets) "Hide packets" else "Show recent packets")
+                        Text(stringResource(if (showPackets) R.string.debug_hide_packets else R.string.debug_show_recent_packets))
                     }
                     if (showPackets) packets.forEach { PacketRow(it, timeFmt) }
                 }
@@ -120,9 +121,8 @@ fun DebugScreen(viewModel: DiagnosticsViewModel, onBack: () -> Unit = {}) {
 
             // ── Database ────────────────────────────────────────────────
             item {
-                DebugCard("Database") {
-                    Text("Row counts include demo and real rows. Tap a table to see its newest rows. " +
-                        "Stored health rows are never included in a diagnostics export.",
+                DebugCard(stringResource(R.string.debug_database)) {
+                    Text(stringResource(R.string.debug_database_description),
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     counts.forEach { count ->
                         Row(
@@ -136,16 +136,16 @@ fun DebugScreen(viewModel: DiagnosticsViewModel, onBack: () -> Unit = {}) {
                             }) {
                                 Text(count.name, style = MaterialTheme.typography.bodyMedium)
                             }
-                            Text("${count.count} rows", style = MaterialTheme.typography.bodyMedium,
+                            Text(stringResource(R.string.debug_rows_count, count.count), style = MaterialTheme.typography.bodyMedium,
                                 fontWeight = FontWeight.Medium, color = MaterialTheme.colorScheme.primary)
                         }
                         if (expandedTable == count.name) {
                             when (count.name) {
-                                "raw_packets" -> Text("See Raw Packets above.", style = MaterialTheme.typography.bodySmall)
-                                "wearable_logs" -> Text("See Ring Events above.", style = MaterialTheme.typography.bodySmall)
+                                "raw_packets" -> Text(stringResource(R.string.debug_see_raw_packets), style = MaterialTheme.typography.bodySmall)
+                                "wearable_logs" -> Text(stringResource(R.string.debug_see_ring_events), style = MaterialTheme.typography.bodySmall)
                                 else -> {
                                     val selected = rows.filter { it.tableName == count.name }
-                                    if (selected.isEmpty()) Text("No rows to display.", style = MaterialTheme.typography.bodySmall)
+                                    if (selected.isEmpty()) Text(stringResource(R.string.debug_no_rows), style = MaterialTheme.typography.bodySmall)
                                     selected.forEach { row ->
                                         Text("${timeFmt.format(Date(row.timestamp))} · ${row.detail}",
                                             style = MaterialTheme.typography.bodySmall)
@@ -163,17 +163,17 @@ fun DebugScreen(viewModel: DiagnosticsViewModel, onBack: () -> Unit = {}) {
                 // explicitly opts out for this export. Never persists "off".
                 var maskSensitive by remember { mutableStateOf(true) }
                 var exportError by remember { mutableStateOf<String?>(null) }
-                DebugCard("Diagnostics") {
-                    Text("Export app, device, and wearable logs as JSON.",
+                DebugCard(stringResource(R.string.debug_diagnostics)) {
+                    Text(stringResource(R.string.debug_export_description),
                         style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Column(Modifier.weight(1f)) {
-                            Text("Mask sensitive data", style = MaterialTheme.typography.bodyMedium)
+                            Text(stringResource(R.string.debug_mask_sensitive), style = MaterialTheme.typography.bodyMedium)
                             Text(
                                 if (maskSensitive)
-                                    "Removes health values, ring serial & MAC addresses. Keeps models, opcodes & errors."
+                                    stringResource(R.string.debug_mask_on)
                                 else
-                                    "OFF — includes full unmasked BLE frames (for protocol debugging only).",
+                                    stringResource(R.string.debug_mask_off),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = if (maskSensitive) MaterialTheme.colorScheme.onSurfaceVariant
                                         else MaterialTheme.colorScheme.error,
@@ -191,7 +191,7 @@ fun DebugScreen(viewModel: DiagnosticsViewModel, onBack: () -> Unit = {}) {
                                 } catch (e: CancellationException) {
                                     throw e
                                 } catch (_: Exception) {
-                                    exportError = "Could not export diagnostics."
+                                    exportError = context.getString(R.string.debug_export_failed)
                                 }
                             }
                         },
@@ -199,7 +199,7 @@ fun DebugScreen(viewModel: DiagnosticsViewModel, onBack: () -> Unit = {}) {
                     ) {
                         Icon(Icons.Filled.Share, null)
                         Spacer(Modifier.width(8.dp))
-                        Text(if (maskSensitive) "Export Diagnostics" else "Export Full (Unmasked)")
+                        Text(stringResource(if (maskSensitive) R.string.debug_export_diagnostics else R.string.debug_export_full))
                     }
                     exportError?.let { Text(it, color = MaterialTheme.colorScheme.error, style = MaterialTheme.typography.bodySmall) }
                 }
@@ -207,9 +207,9 @@ fun DebugScreen(viewModel: DiagnosticsViewModel, onBack: () -> Unit = {}) {
 
             // ── App Info ────────────────────────────────────────────────
             item {
-                DebugCard("App Info") {
+                DebugCard(stringResource(R.string.debug_app_info)) {
                     Text("PulseLoop ${BuildConfig.VERSION_NAME} (Android)", style = MaterialTheme.typography.bodyMedium)
-                    Text("Port from iOS · Open Source", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(stringResource(R.string.debug_port_ios), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 }
             }
         }
