@@ -1,4 +1,4 @@
-name: Pulse Ring BR - Build APK
+name: Pulse Ring BR - Build Release Candidate
 
 on:
   workflow_dispatch:
@@ -37,13 +37,13 @@ jobs:
       - name: Accept Android SDK licenses
         run: yes | sdkmanager --licenses
 
-      - name: Build installable debug APK
-        run: bash ./gradlew --no-daemon --stacktrace :app:assembleDebug
+      - name: Build installable Release Candidate APK
+        run: bash ./gradlew --no-daemon --stacktrace :app:assembleReleaseCandidate
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: pulse-ring-br-debug-apk
-          path: app/build/outputs/apk/debug/*.apk
+          name: pulse-ring-br-release-candidate-apk
+          path: app/build/outputs/apk/releaseCandidate/*.apk
           if-no-files-found: error
           retention-days: 30
