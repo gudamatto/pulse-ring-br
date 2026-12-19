@@ -10,6 +10,7 @@ import androidx.compose.material.pullrefresh.pullRefresh
 import androidx.compose.material.pullrefresh.rememberPullRefreshState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.ui.res.painterResource
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -158,6 +159,27 @@ fun TodayScreen(
             ),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
+            item {
+                Row(
+                    modifier = Modifier.fillMaxWidth().padding(top = 2.dp, bottom = 2.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    androidx.compose.foundation.Image(
+                        painter = painterResource(R.drawable.pulse_ring_br_logo),
+                        contentDescription = stringResource(R.string.app_header),
+                        modifier = Modifier.size(38.dp),
+                    )
+                    Text(
+                        text = stringResource(R.string.app_header),
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        letterSpacing = 1.1.sp,
+                        color = PulseColors.textPrimary,
+                    )
+                }
+            }
+
             // #142: a ring whose clock stopped looks exactly like an unworn ring; say so first.
             if (clockStallAt != null) item {
                 RingClockStallCard(
