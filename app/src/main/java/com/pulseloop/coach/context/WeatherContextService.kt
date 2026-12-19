@@ -51,8 +51,8 @@ class WeatherContextService(private val context: Context) {
 
     /** Build the environment context, or null when the toggle is off. Never throws: weather
      *  failures degrade to city-only or a stale cached reading. */
-    suspend fun snapshot(nowMs: Long = System.currentTimeMillis()): EnvironmentContext? {
-        if (!apiKeyStore.enableEnvironmentContext) return null
+    suspend fun snapshot(nowMs: Long = System.currentTimeMillis(), force: Boolean = false): EnvironmentContext? {
+        if (!force && !apiKeyStore.enableEnvironmentContext) return null
 
         val cache = store.cached
         val coordinate = resolveCoordinate(nowMs, cache)
