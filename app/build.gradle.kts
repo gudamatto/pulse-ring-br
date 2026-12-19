@@ -101,11 +101,17 @@ android {
             }
         }
         debug {
-            // Distinct applicationId so a debug build installs ALONGSIDE the release app
-            // (com.pulseloop.debug) instead of replacing it — which would wipe the release
-            // app's data, since the two are signed with different keys.
             applicationIdSuffix = ".debug"
             versionNameSuffix = "-debug"
+        }
+        create("releaseCandidate") {
+            // Production-like, non-debuggable candidate installable beside stable and debug.
+            // CI uses the debug signing key; production releases keep the private release key.
+            initWith(getByName("release"))
+            applicationIdSuffix = ".rc"
+            versionNameSuffix = "-RC"
+            signingConfig = signingConfigs.getByName("debug")
+            isDebuggable = false
         }
     }
 
