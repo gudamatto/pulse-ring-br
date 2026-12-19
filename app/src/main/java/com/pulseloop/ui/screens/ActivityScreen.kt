@@ -150,59 +150,72 @@ fun ActivityScreen(
         item { DailyActivitySummaryCard(state, units) { navController?.navigate("activityTrends") { launchSingleTop = true } } }
 
         item {
-            Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                Text(
-                    stringResource(R.string.activity_record),
-                    fontSize = 17.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = Color.White,
-                    textAlign = androidx.compose.ui.text.style.TextAlign.Center,
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(60.dp)
-                        .clip(CircleShape)
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Row(
+                    Modifier.weight(1f)
+                        .height(54.dp)
+                        .clip(RoundedCornerShape(16.dp))
                         .background(PulseColors.accent)
                         .clickable { pickerOpen = true }
-                        .wrapContentHeight(),
-                )
-                Box(
-                    Modifier
-                        .size(60.dp)
-                        .clip(CircleShape)
-                        .background(PulseColors.card)
-                        .border(1.dp, PulseColors.borderSubtle, CircleShape)
-                        .clickable { historyOpen = true },
-                    contentAlignment = Alignment.Center,
+                        .padding(horizontal = 16.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center,
                 ) {
-                    Icon(Icons.Filled.CalendarMonth, stringResource(R.string.activity_workout_history), tint = PulseColors.textSecondary)
+                    Icon(Icons.Filled.Map, null, tint = Color.White, modifier = Modifier.size(19.dp))
+                    Spacer(Modifier.width(9.dp))
+                    Text(
+                        stringResource(R.string.activity_record),
+                        fontSize = 15.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = Color.White,
+                    )
+                }
+                Row(
+                    Modifier.height(54.dp)
+                        .clip(RoundedCornerShape(16.dp))
+                        .background(PulseColors.card)
+                        .border(1.dp, PulseColors.borderSubtle, RoundedCornerShape(16.dp))
+                        .clickable { historyOpen = true }
+                        .padding(horizontal = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    Icon(Icons.Filled.CalendarMonth, null, tint = PulseColors.textSecondary)
+                    Text(
+                        stringResource(R.string.activity_workout_history),
+                        fontSize = 13.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = PulseColors.textPrimary,
+                    )
                 }
             }
         }
 
         item {
             Row(
-                Modifier
-                    .fillMaxWidth()
-                    .height(68.dp)
-                    .clip(RoundedCornerShape(20.dp))
-                    .background(PulseColors.card)
-                    .border(1.dp, PulseColors.borderSubtle, RoundedCornerShape(20.dp))
+                Modifier.fillMaxWidth()
+                    .clip(RoundedCornerShape(10.dp))
                     .clickable { navController?.navigate("log_past_activity") }
-                    .padding(horizontal = 16.dp),
+                    .padding(vertical = 4.dp, horizontal = 2.dp),
                 verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
             ) {
-                Box(
-                    Modifier.size(40.dp).clip(CircleShape).background(PulseColors.accentSoft),
-                    contentAlignment = Alignment.Center,
-                ) {
-                    Icon(Icons.Filled.History, null, tint = PulseColors.accent, modifier = Modifier.size(20.dp))
-                }
-                Spacer(Modifier.width(12.dp))
-                Column(Modifier.weight(1f)) {
-                    Text(stringResource(R.string.activity_log_past), fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = PulseColors.textPrimary)
-                    Text(stringResource(R.string.activity_log_past_desc), fontSize = 12.sp, color = PulseColors.textMuted)
-                }
-                Icon(Icons.AutoMirrored.Filled.KeyboardArrowRight, null, tint = PulseColors.textMuted)
+                Icon(Icons.Filled.History, null, tint = PulseColors.textMuted, modifier = Modifier.size(16.dp))
+                Text(
+                    stringResource(R.string.activity_log_past),
+                    fontSize = 12.sp,
+                    color = PulseColors.textSecondary,
+                )
+                Icon(
+                    Icons.AutoMirrored.Filled.KeyboardArrowRight,
+                    null,
+                    tint = PulseColors.textMuted,
+                    modifier = Modifier.size(15.dp),
+                )
             }
         }
 
