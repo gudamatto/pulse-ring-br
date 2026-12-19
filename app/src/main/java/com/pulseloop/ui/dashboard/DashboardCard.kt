@@ -48,7 +48,7 @@ enum class DashboardCard(val key: String) {
     companion object {
         /** Default Today order (matches the hardcoded tile order it replaces). */
         val todayDefault = listOf(
-            ACTIVITY, SLEEP, HEART_RATE, SPO2, HRV, TEMPERATURE, STRESS, FATIGUE, GLUCOSE, BLOOD_PRESSURE,
+            ACTIVITY, SLEEP, HEART_RATE, SPO2, HRV, TEMPERATURE, FATIGUE, BLOOD_PRESSURE,
         )
 
         /** Default Vitals order (matches iOS `defaultOrder` / the hardcoded card order it replaces). */
