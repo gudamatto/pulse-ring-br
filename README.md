@@ -4,9 +4,9 @@
 
 **Smart rings no Android, com uma experiência em português brasileiro.**
 
-[![Android](https://img.shields.io/badge/Android-26%2B-3DDC84?logo=android&logoColor=white)](https://developer.android.com/)
-[![Kotlin](https://img.shields.io/badge/Kotlin-Android-7F52FF?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
-[![Status](https://img.shields.io/badge/status-em%20desenvolvimento-orange)](https://github.com/gudamatto/pulse-ring-br)
+[![Android](https://img.shields.io/badge/Android-26%2B-00B86B?logo=android&logoColor=white)](https://developer.android.com/)
+[![Kotlin](https://img.shields.io/badge/Kotlin-Android-00A85A?logo=kotlin&logoColor=white)](https://kotlinlang.org/)
+[![Status](https://img.shields.io/badge/status-em%20desenvolvimento-168A50)](https://github.com/gudamatto/pulse-ring-br)
 
 [Visão geral](#-visão-geral) • [Capturas de tela](#-capturas-de-tela) • [Recursos](#-recursos) • [Compilação](#-compilação) • [Compatibilidade](#-compatibilidade) • [Créditos](#-créditos)
 
