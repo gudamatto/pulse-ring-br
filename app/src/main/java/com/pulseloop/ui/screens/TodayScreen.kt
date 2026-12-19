@@ -1,6 +1,11 @@
 package com.pulseloop.ui.screens
+import android.Manifest
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.core.content.ContextCompat
 
 import com.pulseloop.R
+import com.pulseloop.coach.context.WeatherContextService
 import com.pulseloop.util.L10n
 import androidx.compose.ui.res.stringResource
 import androidx.compose.foundation.layout.*
@@ -10,11 +15,14 @@ import androidx.compose.material.pullrefresh.pullRefresh
 import androidx.compose.material.pullrefresh.rememberPullRefreshState
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Thermostat
 import androidx.compose.ui.res.painterResource
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -69,6 +77,22 @@ fun TodayScreen(
     val scope = rememberCoroutineScope()
     var isRefreshing by remember { mutableStateOf(false) }
     val context = LocalContext.current
+    val weatherService = remember { WeatherContextService(context) }
+    var localWeather by remember { mutableStateOf<com.pulseloop.coach.context.EnvironmentContext?>(null) }
+    var weatherLoading by remember { mutableStateOf(false) }
+    fun refreshLocalWeather() {
+        scope.launch {
+            weatherLoading = true
+            localWeather = weatherService.snapshot()
+            weatherLoading = false
+        }
+    }
+    val locationPermissionLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission(),
+    ) { granted -> if (granted) refreshLocalWeather() }
+    LaunchedEffect(Unit) {
+        if (weatherService.hasLocationPermission()) refreshLocalWeather()
+    }
     // remember{}: the ApiKeyStore constructor does Keystore + encrypted-prefs I/O — far
     // too expensive to repeat on every recomposition of this state-collecting screen.
     val keyStore = remember { ApiKeyStore(context) }
@@ -114,7 +138,7 @@ fun TodayScreen(
             DashboardCard.ACTIVITY, DashboardCard.SLEEP,
             DashboardCard.HEART_RATE, DashboardCard.SPO2 -> true
             DashboardCard.HRV -> vitals.supportsHrv
-            DashboardCard.TEMPERATURE -> vitals.supportsTemp
+            DashboardCard.TEMPERATURE -> true
             DashboardCard.STRESS -> vitals.supportsStress
             DashboardCard.FATIGUE -> vitals.supportsFatigue
             DashboardCard.GLUCOSE -> vitals.supportsGlucose
@@ -141,7 +165,15 @@ fun TodayScreen(
             DashboardCard.HEART_RATE -> ChartTile(cards.getValue(MetricKind.HEART_RATE), vitals.hrSamples, m) { navController?.navigate("vitals/hr") }
             DashboardCard.SPO2 -> ChartTile(cards.getValue(MetricKind.SPO2), vitals.spo2Samples, m) { navController?.navigate("vitals/spo2") }
             DashboardCard.HRV -> ChartTile(cards.getValue(MetricKind.HRV), vitals.hrvSamples, m) { navController?.navigate("vitals/hrv") }
-            DashboardCard.TEMPERATURE -> ChartTile(cards.getValue(MetricKind.TEMPERATURE), vitals.tempSamples, m) { navController?.navigate("vitals/temp") }
+            DashboardCard.TEMPERATURE -> LocalWeatherTile(
+                weather = localWeather,
+                loading = weatherLoading,
+                modifier = m,
+                onTap = {
+                    if (weatherService.hasLocationPermission()) refreshLocalWeather()
+                    else locationPermissionLauncher.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
+                },
+            )
             DashboardCard.STRESS -> GaugeTile(cards.getValue(MetricKind.STRESS), m) { navController?.navigate("vitals/stress") }
             DashboardCard.FATIGUE -> GaugeTile(cards.getValue(MetricKind.FATIGUE), m) { navController?.navigate("vitals/fatigue") }
             DashboardCard.GLUCOSE -> GaugeTile(cards.getValue(MetricKind.GLUCOSE), m) { navController?.navigate("vitals/glucose") }
@@ -271,6 +303,35 @@ private fun SleepTileFor(sleep: SleepViewModel.SleepState, modifier: Modifier, o
         modifier = modifier,
         onTap = onTap,
     )
+}
+
+/** City-level outdoor temperature from Open-Meteo; independent of ring sensors. */
+@Composable
+private fun LocalWeatherTile(
+    weather: com.pulseloop.coach.context.EnvironmentContext?,
+    loading: Boolean,
+    modifier: Modifier,
+    onTap: () -> Unit,
+) {
+    TodayTile(label = "Temperatura local", color = Color(0xFFFFB45C), modifier = modifier, onTap = onTap) {
+        Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            Icon(Icons.Outlined.Thermostat, contentDescription = null, tint = Color(0xFFFFB45C), modifier = Modifier.size(27.dp))
+            Text(
+                weather?.tempC?.let { "%.1f°".format(java.util.Locale.getDefault(), it) } ?: "—",
+                fontSize = 28.sp, fontWeight = FontWeight.SemiBold, color = PulseColors.textPrimary, maxLines = 1,
+            )
+        }
+        val place = listOfNotNull(weather?.city, weather?.region).distinct().joinToString(" • ")
+        Text(
+            when {
+                loading -> "Atualizando clima…"
+                place.isNotBlank() -> place
+                else -> "Toque para permitir localização"
+            },
+            fontSize = 11.sp, color = PulseColors.textMuted, maxLines = 2,
+        )
+        weather?.condition?.let { Text(it, fontSize = 11.sp, color = PulseColors.textMuted, maxLines = 1) }
+    }
 }
 
 /** Half-width chart tile: latest value + compact zone-colored line (TodayChartTile in Swift). */
