@@ -282,13 +282,11 @@ private data class WelcomeFeature(
 
 @Composable
 private fun WelcomeStep(getStarted: () -> Unit, exploreWithoutRing: () -> Unit) {
+    // Keep the welcome screen focused on the three benefits shown in the approved reference.
     val features = listOf(
         WelcomeFeature(Icons.Filled.Paid, stringResource(R.string.welcome_no_sub), stringResource(R.string.welcome_no_sub_desc), PulseColors.success),
         WelcomeFeature(Icons.Filled.Lock, stringResource(R.string.welcome_privacy), stringResource(R.string.welcome_privacy_desc), PulseColors.info),
         WelcomeFeature(Icons.Filled.AutoAwesome, stringResource(R.string.welcome_coach), stringResource(R.string.welcome_coach_desc), PulseColors.accent),
-        WelcomeFeature(Icons.Filled.MonitorHeart, stringResource(R.string.welcome_vitals), stringResource(R.string.welcome_vitals_desc), PulseColors.heartRate),
-        WelcomeFeature(Icons.Filled.Bedtime, stringResource(R.string.welcome_sleep), stringResource(R.string.welcome_sleep_desc), PulseColors.sleep),
-        WelcomeFeature(Icons.Filled.DirectionsRun, stringResource(R.string.welcome_activity), stringResource(R.string.welcome_activity_desc), PulseColors.steps),
     )
 
     StepScaffold(
@@ -299,19 +297,6 @@ private fun WelcomeStep(getStarted: () -> Unit, exploreWithoutRing: () -> Unit) 
             }
         },
     ) {
-        Image(
-            painter = painterResource(R.drawable.pulseloop_logo),
-            contentDescription = null,
-            modifier = Modifier
-                .size(92.dp)
-                .shadow(
-                    18.dp,
-                    RoundedCornerShape(22.dp),
-                    ambientColor = PulseColors.accent,
-                    spotColor = PulseColors.accent,
-                )
-                .clip(RoundedCornerShape(22.dp)),
-        )
         StepHeader(
             title = stringResource(R.string.onboarding_setup_title),
             subtitle = stringResource(R.string.onboarding_setup_subtitle),
