@@ -1364,4 +1364,11 @@
     <string name="debug_export_full">Exportar completo (sem mascaramento)</string>
     <string name="debug_app_info">Informações do aplicativo</string>
     <string name="debug_port_ios">Portado do iOS · Código aberto</string>
+
+    <string name="about_maintainer_title">Desenvolvedor</string>
+    <string name="about_maintainer_name">Damatto</string>
+    <string name="about_maintainer_role">Desenvolvimento independente · DBA e Engenheiro de Dados</string>
+    <string name="about_contact_label">Contato</string>
+    <string name="about_github_label">GitHub</string>
+    <string name="about_app_brand">Pulse Ring BR</string>
 </resources>
