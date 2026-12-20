@@ -47,9 +47,9 @@ enum class DashboardCard(val key: String) {
         }
 
     companion object {
-        /** Default Today order: latest BPM, blood pressure, activity, sleep, and oxygen/HRV. */
+        /** Exact default Today order: BPM, blood pressure, oxygen, sleep, activity. */
         val todayDefault = listOf(
-            HEART_RATE, BLOOD_PRESSURE, ACTIVITY, SLEEP, SPO2, SPO2_LATEST, HRV,
+            HEART_RATE, BLOOD_PRESSURE, SPO2, SLEEP, ACTIVITY,
         )
 
         /** Default Vitals order without Stress, Fatigue, or Glucose cards. */
