@@ -114,8 +114,8 @@ fun TodayScreen(
     val supported: (DashboardCard) -> Boolean = { card ->
         when (card) {
             DashboardCard.ACTIVITY, DashboardCard.SLEEP,
-            DashboardCard.HEART_RATE, DashboardCard.SPO2, DashboardCard.SPO2_LATEST,
-            DashboardCard.HRV -> vitals.supportsHrv
+            DashboardCard.HEART_RATE, DashboardCard.SPO2 -> true
+            DashboardCard.SPO2_LATEST, DashboardCard.HRV -> false
             DashboardCard.STRESS -> vitals.supportsStress
             DashboardCard.FATIGUE -> vitals.supportsFatigue
             DashboardCard.GLUCOSE -> vitals.supportsGlucose
@@ -142,7 +142,7 @@ fun TodayScreen(
             DashboardCard.SLEEP -> SleepTileFor(sleep, m) { navController?.navigate("sleep") }
             DashboardCard.HEART_RATE -> HeartRateLatestTile(cards.getValue(MetricKind.HEART_RATE), m) { navController?.navigate("vitals/hr") }
             DashboardCard.SPO2 -> Spo2SummaryTile(cards.getValue(MetricKind.SPO2), vitals.spo2Samples, m) { navController?.navigate("vitals/spo2") }
-            DashboardCard.SPO2_LATEST -> Spo2LatestTile(cards.getValue(MetricKind.SPO2), vitals.spo2Samples, m) { navController?.navigate("vitals/spo2") }
+            DashboardCard.SPO2_LATEST -> Unit
             DashboardCard.HRV -> ChartTile(cards.getValue(MetricKind.HRV), vitals.hrvSamples, m) { navController?.navigate("vitals/hrv") }
             DashboardCard.STRESS -> GaugeTile(cards.getValue(MetricKind.STRESS), m) { navController?.navigate("vitals/stress") }
             DashboardCard.FATIGUE -> GaugeTile(cards.getValue(MetricKind.FATIGUE), m) { navController?.navigate("vitals/fatigue") }
