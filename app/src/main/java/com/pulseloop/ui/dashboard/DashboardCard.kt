@@ -23,6 +23,7 @@ enum class DashboardCard(val key: String) {
     SLEEP("sleep"),                  // Today-only
     HEART_RATE("heartRate"),
     SPO2("spo2"),
+    SPO2_LATEST("spo2Latest"),
     HRV("hrv"),
     TEMPERATURE("temperature"),
     STRESS("stress"),
@@ -36,7 +37,7 @@ enum class DashboardCard(val key: String) {
             ACTIVITY -> L10n.get(R.string.tab_activity)
             SLEEP -> L10n.get(R.string.metric_sleep)
             HEART_RATE -> L10n.get(R.string.metric_heart_rate)
-            SPO2 -> L10n.get(R.string.abbr_spo2)
+            SPO2, SPO2_LATEST -> L10n.get(R.string.abbr_spo2)
             HRV -> L10n.get(R.string.abbr_hrv)
             TEMPERATURE -> L10n.get(R.string.metric_temperature)
             STRESS -> L10n.get(R.string.metric_stress)
@@ -48,7 +49,7 @@ enum class DashboardCard(val key: String) {
     companion object {
         /** Default Today order: latest BPM, blood pressure, activity, sleep, and oxygen/HRV. */
         val todayDefault = listOf(
-            HEART_RATE, BLOOD_PRESSURE, ACTIVITY, SLEEP, SPO2, HRV,
+            HEART_RATE, BLOOD_PRESSURE, ACTIVITY, SLEEP, SPO2, SPO2_LATEST, HRV,
         )
 
         /** Default Vitals order without Stress, Fatigue, or Glucose cards. */
