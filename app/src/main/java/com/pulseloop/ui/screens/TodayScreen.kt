@@ -114,7 +114,7 @@ fun TodayScreen(
     val supported: (DashboardCard) -> Boolean = { card ->
         when (card) {
             DashboardCard.ACTIVITY, DashboardCard.SLEEP,
-            DashboardCard.HEART_RATE, DashboardCard.SPO2,
+            DashboardCard.HEART_RATE, DashboardCard.SPO2, DashboardCard.SPO2_LATEST,
             DashboardCard.HRV -> vitals.supportsHrv
             DashboardCard.STRESS -> vitals.supportsStress
             DashboardCard.FATIGUE -> vitals.supportsFatigue
@@ -141,7 +141,8 @@ fun TodayScreen(
             DashboardCard.ACTIVITY -> ActivityTileFor(state, units, m) { navController?.navigate("activity") }
             DashboardCard.SLEEP -> SleepTileFor(sleep, m) { navController?.navigate("sleep") }
             DashboardCard.HEART_RATE -> HeartRateLatestTile(cards.getValue(MetricKind.HEART_RATE), m) { navController?.navigate("vitals/hr") }
-            DashboardCard.SPO2 -> ChartTile(cards.getValue(MetricKind.SPO2), vitals.spo2Samples, m) { navController?.navigate("vitals/spo2") }
+            DashboardCard.SPO2 -> Spo2SummaryTile(cards.getValue(MetricKind.SPO2), vitals.spo2Samples, m) { navController?.navigate("vitals/spo2") }
+            DashboardCard.SPO2_LATEST -> Spo2LatestTile(cards.getValue(MetricKind.SPO2), vitals.spo2Samples, m) { navController?.navigate("vitals/spo2") }
             DashboardCard.HRV -> ChartTile(cards.getValue(MetricKind.HRV), vitals.hrvSamples, m) { navController?.navigate("vitals/hrv") }
             DashboardCard.STRESS -> GaugeTile(cards.getValue(MetricKind.STRESS), m) { navController?.navigate("vitals/stress") }
             DashboardCard.FATIGUE -> GaugeTile(cards.getValue(MetricKind.FATIGUE), m) { navController?.navigate("vitals/fatigue") }
@@ -309,7 +310,56 @@ private fun HeartRateLatestTile(card: VitalCardState, modifier: Modifier, onTap:
     }
 }
 
-/** Half-width chart tile: latest value + compact zone-colored line (TodayChartTile in Swift). */
+/** Average, minimum and trend summary for oxygen saturation readings. */
+@Composable
+private fun Spo2SummaryTile(card: VitalCardState, samples: List<Double>, modifier: Modifier, onTap: () -> Unit) {
+    val average = samples.takeIf { it.isNotEmpty() }?.average()
+    val minimum = samples.minOrNull()
+    val stable = samples.size >= 2 && kotlin.math.abs(samples.last() - samples[samples.lastIndex - 1]) <= 1.0
+    TodayTile(label = "Oxigênio no sangue", color = ZonePalette.accent(MetricKind.SPO2), modifier = modifier, onTap = onTap) {
+        if (average == null) {
+            Text(card.statusText, fontSize = 12.sp, color = PulseColors.textMuted)
+        } else {
+            Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                Text(average.toInt().toString(), fontSize = 38.sp, fontWeight = FontWeight.Bold, color = PulseColors.textPrimary)
+                Text("% média", fontSize = 12.sp, color = PulseColors.textMuted, modifier = Modifier.padding(bottom = 6.dp))
+            }
+            val normal = average >= 95.0
+            Text(
+                (if (normal) "NORMAL" else "ATENÇÃO") + "  →  " +
+                    (if (stable) "Estável em relação ao anterior" else "Variação nas leituras"),
+                fontSize = 11.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = if (normal) ZonePalette.accent(MetricKind.SPO2) else ZonePalette.ZoneAmber,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis,
+            )
+            Text(
+                "Mínima ${minimum?.toInt() ?: "—"} · ${samples.size} leituras",
+                fontSize = 11.sp,
+                color = PulseColors.textMuted,
+            )
+        }
+    }
+}
+
+/** Latest oxygen saturation reading and sample count. */
+@Composable
+private fun Spo2LatestTile(card: VitalCardState, samples: List<Double>, modifier: Modifier, onTap: () -> Unit) {
+    TodayTile(label = "Oxigênio no sangue", color = ZonePalette.accent(MetricKind.SPO2), modifier = modifier, onTap = onTap) {
+        Text("MAIS RECENTE", fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = PulseColors.textMuted)
+        Box(Modifier.weight(1f).fillMaxWidth(), contentAlignment = Alignment.Center) {
+            Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(5.dp)) {
+                Text(card.latestValue?.toInt()?.toString() ?: "—", fontSize = 38.sp, fontWeight = FontWeight.Bold, color = PulseColors.textPrimary)
+                if (card.latestValue != null) Text("%", fontSize = 12.sp, color = PulseColors.textMuted, modifier = Modifier.padding(bottom = 6.dp))
+            }
+        }
+        Text("LEITURAS", fontSize = 11.sp, fontWeight = FontWeight.SemiBold, color = PulseColors.textMuted)
+        Text(samples.size.toString(), fontSize = 20.sp, fontWeight = FontWeight.SemiBold, color = PulseColors.textPrimary)
+    }
+}
+
+/**Half-width chart tile: latest value + compact zone-colored line (TodayChartTile in Swift). */
 @Composable
 private fun ChartTile(card: VitalCardState, values: List<Double>, modifier: Modifier, onTap: () -> Unit) {
     TodayTile(label = card.title, color = ZonePalette.accent(card.metric), modifier = modifier, onTap = onTap) {
