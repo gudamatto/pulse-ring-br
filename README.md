@@ -60,10 +60,10 @@ A disponibilidade e a precisão das métricas dependem do modelo do anel, firmwa
 
 ## 📱 Capturas de tela
 
-> As imagens abaixo são **mockups ilustrativos** da proposta visual. Não são capturas reais do aplicativo e não comprovam compatibilidade ou funcionamento de métricas.
+> A imagem da tela **Hoje** foi atualizada para refletir a ordem atual dos cinco cards: frequência cardíaca mais recente, pressão arterial, oxigênio no sangue, sono e atividade. É um **mockup ilustrativo**, não uma captura real do aplicativo; os valores exibidos são exemplos visuais e não representam medições reais. As demais imagens também são ilustrativas.
 
 <p align="center">
-  <img src="screenshots/mockup-hoje.svg" alt="Mockup ilustrativo da tela Hoje" width="31%" />
+  <img src="screenshots/mockup-hoje.svg" alt="Mockup atualizado da tela Hoje com frequência cardíaca, pressão arterial, oxigênio no sangue, sono e atividade" width="31%" />
   <img src="screenshots/mockup-saude.svg" alt="Mockup ilustrativo de saúde" width="31%" />
   <img src="screenshots/mockup-sono.svg" alt="Mockup ilustrativo de sono" width="31%" />
 </p>
