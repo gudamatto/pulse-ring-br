@@ -138,7 +138,7 @@ dependencies {
     // Phase 2+ will add: Compose, Room, OkHttp
 
     // Phase 2: BLE, permissions
-    implementation("androidx.core:core-ktx:1.15.0")
+    implementation("androidx.core:core-ktx:1.20.0")
 
     // Phase 3: Room persistence
     val roomVersion = "2.6.1"
