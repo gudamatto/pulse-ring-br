@@ -168,7 +168,7 @@ dependencies {
     implementation("androidx.glance:glance-material3:1.1.0")
 
     // Phase 5: Coach — OkHttp for OpenAI API
-    implementation("com.squareup.okhttp3:okhttp:4.12.0")
+    implementation("com.squareup.okhttp3:okhttp:5.5.1")
 
     // Frosted-glass top/bottom bars (iOS .ultraThinMaterial parity): real backdrop blur
     // via RenderEffect on Android 12+, translucent scrim fallback on older devices.
